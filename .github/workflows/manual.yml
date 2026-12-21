@@ -1,0 +1,10 @@
+on:
+  workflow_dispatch: 
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy app
+        run: echo "deploying the app."
