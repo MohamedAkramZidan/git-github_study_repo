@@ -2,12 +2,15 @@ name: Monthly Task
 
 on:
   schedule:
-    - cron: '35 20 21 * *'
+    - cron: '50 20 21 * *'
       timezone: 'Africa/Cairo'
+
+  workflow_dispatch:
 
 jobs:
   month-task:
     runs-on: ubuntu-latest
+
     steps:
       - name: Print message
         run: echo "This is a monthly scheduled task"
