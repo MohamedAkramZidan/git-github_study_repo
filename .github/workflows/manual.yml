@@ -16,4 +16,4 @@ jobs:
 
     steps:
       - name: Deploy app
-        run: echo "deploying the app."
+        run: echo "deploying the app to ${{ inputs.enviroments }}"
