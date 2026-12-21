@@ -29,31 +29,49 @@ permissions:
   contents: read
   
 jobs:
-    test:
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout repository
-              uses: actions/checkout@v7
+  quality:
+    name: Code Quality
+    runs-on: ubuntu-latest
 
-            - name: Set up Python
-              uses: actions/setup-python@v4
-              with:
-                  python-version: '3.11'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-            - name: Install uv
-              uses: astral-sh/setup-uv@v5
-              with:
-                enable-cache: true
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
 
-            - name: Install dependencies
-              run: uv sync --locked
+      - name: Set up Python
+        run: uv python install 3.11
 
-            - name: Run Ruff
-              run: uv run ruff check .
+      - name: Install dependencies
+        run: uv sync --locked
 
-            - name: Check formatting
-              run: uv run ruff format --check .
+      - name: Lint
+        run: uv run ruff check .
 
-            - name: Run tests
-              run: uv run pytest
+      - name: Format check
+        run: uv run ruff format --check .
 
+  tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python
+        run: uv python install 3.11
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Run unit tests
+        run: uv run pytest
