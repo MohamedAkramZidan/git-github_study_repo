@@ -1,7 +1,7 @@
-# 9:20 PM on the 21st day of every month in my cairo timezone
+# 8:23 PM on the 21st day of every month in my cairo timezone
 on:
     schedule:
-        - cron: '20 19 21  * *'
+        - cron: '23 18 21  * *'
 
 jobs:
     month-task:
