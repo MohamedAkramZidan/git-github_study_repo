@@ -1,0 +1,11 @@
+# 9:20 PM on the 21st day of every month in my cairo timezone
+on:
+    schedule:
+        - cron: '20 19 21  * *'
+
+jobs:
+    month-task:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print message
+              run: echo "This is a monthly scheduled task"
