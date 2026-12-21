@@ -2,7 +2,8 @@ name: Monthly Task
 
 on:
   schedule:
-    - cron: '35 18 21 * *'
+    - cron: '35 20 21 * *'
+      timezone: 'Africa/Cairo'
 
 jobs:
   month-task:
