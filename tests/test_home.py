@@ -10,3 +10,9 @@ def test_home():
 
     assert response.status_code == 200
     assert response.json() == {"massage": "Valar morghulis"}
+
+def test_health_check():
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "healthy"}
